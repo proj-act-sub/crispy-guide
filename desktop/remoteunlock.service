@@ -1,0 +1,18 @@
+[Unit]
+Description=RemoteUnlock v6 — unlock GNOME/KDE screen from Android
+After=network-online.target graphical-session.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# --headless: run server without showing the window.
+# Use: DISPLAY=:0 remoteunlock_desktop --show    to open the QR window.
+ExecStart=/usr/local/bin/remoteunlock_desktop --headless
+ExecStartPost=/bin/bash -c 'sleep 2 && notify-send "RemoteUnlock" "Daemon started. Run with --show to pair." 2>/dev/null || true'
+
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- LaunchTheme: shown while Flutter engine boots.
+         Must use Theme.AppCompat (AndroidX) not android:style/Theme.Black
+         which is not part of the AppCompat hierarchy. -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+    </style>
+
+    <!-- NormalTheme: applied after Flutter renders first frame.
+         Referenced by io.flutter.embedding.android.NormalTheme meta-data. -->
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

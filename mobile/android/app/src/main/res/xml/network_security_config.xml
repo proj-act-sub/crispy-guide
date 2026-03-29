@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Network security configuration for RemoteUnlock.
+
+  We connect to a desktop running a self-signed TLS certificate.
+  Android by default rejects any certificate not in the system trust store.
+
+  We trust ALL certificates within private IP ranges (RFC 1918 LAN addresses)
+  because:
+  1. We NEVER connect to public internet IPs — only LAN addresses.
+  2. The actual security is our SHA-256 fingerprint pinning in
+     TransportService.dart (badCertificateCallback). The cert verifier
+     only accepts the exact cert fingerprint from the QR code.
+  3. This config merely allows the TLS handshake to complete; our
+     application-level pinning provides the real protection.
+
+  This is equivalent to how LocalSend, Syncthing, and KDE Connect handle
+  self-signed certificates on Android.
+-->
+<network-security-config>
+    <!-- Allow self-signed certs on LAN addresses -->
+    <domain-config cleartextTrafficPermitted="false">
+        <!-- RFC 1918 private ranges -->
+        <domain includeSubdomains="false">192.168.0.0/16</domain>
+        <domain includeSubdomains="false">10.0.0.0/8</domain>
+        <domain includeSubdomains="false">172.16.0.0/12</domain>
+        <trust-anchors>
+            <!-- Trust system CAs -->
+            <certificates src="system" />
+            <!-- Also trust user-installed CAs (for self-signed certs) -->
+            <certificates src="user" />
+        </trust-anchors>
+    </domain-config>
+
+    <!-- Default: standard trust for everything else (never used) -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

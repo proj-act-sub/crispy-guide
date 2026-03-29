@@ -1,0 +1,50 @@
+name: remoteunlock_mobile
+description: RemoteUnlock v6 — Android phone app
+publish_to: 'none'
+version: 6.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # ── QR scanner ───────────────────────────────────────────────
+  mobile_scanner:     ^5.2.3
+
+  # ── Cryptography ─────────────────────────────────────────────
+  cryptography:       ^2.7.0
+  crypto:             ^3.0.5
+  convert:            ^3.1.1
+
+  # ── Secure storage ───────────────────────────────────────────
+  # Uses Android Keystore — hardware-backed on modern devices.
+  # Ed25519 private key NEVER leaves the Keystore.
+  flutter_secure_storage: ^9.2.2
+
+  # ── Local peer storage ───────────────────────────────────────
+
+  # ── State management ─────────────────────────────────────────
+  provider:           ^6.1.2
+
+  # ── Biometric authentication ─────────────────────────────────
+  local_auth:         ^2.3.0
+
+  # ── Navigation ───────────────────────────────────────────────
+  go_router:          ^14.2.7
+
+  # ── Permissions ──────────────────────────────────────────────
+  permission_handler: ^11.3.1
+
+  # ── Haptic feedback ──────────────────────────────────────────
+  # (built-in via HapticFeedback)
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

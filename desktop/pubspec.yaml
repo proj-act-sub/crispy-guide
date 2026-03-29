@@ -1,0 +1,68 @@
+name: remoteunlock_desktop
+description: RemoteUnlock v6 — Linux desktop daemon + tray app
+publish_to: 'none'
+version: 6.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # ── HTTP server (desktop daemon) ─────────────────────────────
+  shelf:            ^1.4.2
+  shelf_router:     ^1.1.4
+
+  # ── Cryptography ─────────────────────────────────────────────
+  cryptography:     ^2.7.0
+  crypto:           ^3.0.5      # SHA-256 for cert fingerprint
+  convert:          ^3.1.1      # hex/base64
+
+  # ── TLS certificate generation ───────────────────────────────
+  # We generate a self-signed cert using dart:io + x509 parsing.
+  # For cert generation we use basic_utils package.
+  basic_utils:      ^5.7.0
+
+  # ── Key/secret storage ───────────────────────────────────────
+  # flutter_secure_storage REMOVED on Linux:
+  #   Its json.hpp bundled in the Linux backend has deprecated literal
+  #   operator identifiers that fail with -Werror on Clang 16+.
+  #   Replacement: DesktopSecureStorage (dart:io, file 0600, AES-GCM via
+  #   the cryptography package — see lib/services/secure_storage.dart).
+
+  # ── System tray REMOVED ───────────────────────────────────────
+  # tray_manager uses libappindicator's app_indicator_new() which is
+  # deprecated and raises -Werror in Clang 16+/GCC 14+.
+  # Modern GNOME uses the StatusNotifierItem DBus protocol instead.
+  # Replacement: the app runs as a normal window; autostart is handled
+  # by the systemd user service. Users close to taskbar; no tray needed.
+
+  # ── Database (peers, tokens, audit) ──────────────────────────
+  sqflite_common_ffi: ^2.3.4+4
+  path_provider:    ^2.1.4
+  path:             ^1.9.0
+
+  # ── QR code display ──────────────────────────────────────────
+  qr_flutter:       ^4.1.0
+
+  # ── Window management ────────────────────────────────────────
+  window_manager:   ^0.3.9
+
+  # ── State management ─────────────────────────────────────────
+  provider:         ^6.1.2
+
+  # ── Utilities ────────────────────────────────────────────────
+  uuid:             ^4.5.1
+  intl:             ^0.19.0
+
+  cupertino_icons:  ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  # No assets declared — avoids the "unable to find directory entry" error.
